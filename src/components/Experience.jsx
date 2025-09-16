@@ -44,102 +44,102 @@ const Experience = () => {
   ]
 
   return (
-    <section id="experience" className="py-12 bg-white dark:bg-gray-800">
-      <div className="container mx-auto px-6">
-        <div className="text-center mb-8">
-          <h2 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-3">
+    <section id="experience" className="py-6 sm:py-8 lg:py-12 bg-white dark:bg-gray-800">
+      <div className="container mx-auto px-4 sm:px-6">
+        <div className="text-center mb-6 sm:mb-8">
+          <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-2 sm:mb-3">
             Professional Experience
           </h2>
-          <p className="text-gray-500 dark:text-gray-400 text-sm max-w-2xl mx-auto">
+          <p className="text-gray-500 dark:text-gray-400 text-xs sm:text-sm max-w-2xl mx-auto px-4">
             My professional journey and the roles that have shaped my career in software development.
           </p>
         </div>
 
         <div className="max-w-6xl mx-auto">
           <div className="relative">
-            <div className="absolute left-6 top-0 bottom-0 w-0.5 bg-gradient-to-b from-blue-500 via-purple-500 to-green-500"></div>
+            <div className="absolute left-4 sm:left-6 top-0 bottom-0 w-0.5 bg-gradient-to-b from-blue-500 via-purple-500 to-green-500"></div>
 
             {experiences.map((exp, index) => (
               <div 
                 key={index}
-                className="relative flex items-start mb-8 last:mb-0"
+                className="relative flex items-start mb-6 sm:mb-8 last:mb-0"
               >
-                <div className="absolute left-6 transform -translate-x-1/2 z-10">
-                  <div className={`w-6 h-6 rounded-full border-4 border-white dark:border-gray-800 ${
+                <div className="absolute left-4 sm:left-6 transform -translate-x-1/2 z-10">
+                  <div className={`w-4 h-4 sm:w-6 sm:h-6 rounded-full border-2 sm:border-4 border-white dark:border-gray-800 ${
                     exp.current 
                       ? 'bg-gradient-to-r from-green-400 to-green-500 animate-pulse' 
                       : 'bg-gradient-to-r from-blue-500 to-purple-500'
                   }`}></div>
                 </div>
 
-                <div className="w-full ml-16">
-                  <div className="bg-gray-50 dark:bg-gray-700 p-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 animate-slide-up group border border-gray-200 dark:border-gray-600">
-                    <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between mb-4">
+                <div className="w-full ml-8 sm:ml-16">
+                  <div className="bg-transparent p-4 sm:p-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 animate-slide-up group border border-gray-200 dark:border-gray-600">
+                    <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between mb-3 sm:mb-4">
                       <div className="flex-1">
-                        <div className="flex items-center gap-3 mb-2">
-                          <h3 className="text-xl font-bold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors duration-200">
+                        <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 mb-2">
+                          <h3 className="text-lg sm:text-xl font-bold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors duration-200">
                             {exp.title}
                           </h3>
                           {exp.current && (
-                            <span className="px-2 py-1 bg-green-100 dark:bg-green-900 text-green-700 dark:text-green-300 text-xs font-medium rounded-full animate-pulse">
+                            <span className="px-2 py-1 bg-green-100 dark:bg-green-900 text-green-700 dark:text-green-300 text-xs font-medium rounded-full animate-pulse w-fit">
                               Current Position
                             </span>
                           )}
                         </div>
-                        <p className="text-blue-600 dark:text-blue-400 font-semibold text-base mb-3 flex items-center gap-2">
-                          <Building className="w-4 h-4" />
-                          {exp.company}
+                        <p className="text-blue-600 dark:text-blue-400 font-semibold text-sm sm:text-base mb-3 flex items-center gap-2">
+                          <Building className="w-3 h-3 sm:w-4 sm:h-4" />
+                          <span className="break-words">{exp.company}</span>
                         </p>
                       </div>
 
-                      <div className="lg:ml-6">
-                        <div className="inline-flex items-center bg-white dark:bg-gray-800 px-3 py-1.5 rounded-lg shadow-md border border-gray-200 dark:border-gray-600">
-                          <span className="text-blue-600 dark:text-blue-400 font-semibold text-sm">
+                      <div className="lg:ml-6 mt-2 lg:mt-0">
+                        <div className="inline-flex items-center bg-white dark:bg-gray-800 px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg shadow-md border border-gray-200 dark:border-gray-600">
+                          <span className="text-blue-600 dark:text-blue-400 font-semibold text-xs sm:text-sm">
                             {exp.period}
                           </span>
                         </div>
                       </div>
                     </div>
 
-                    <div className="flex flex-wrap gap-4 mb-4 text-gray-500 dark:text-gray-400">
+                    <div className="flex flex-col sm:flex-row sm:flex-wrap gap-2 sm:gap-4 mb-3 sm:mb-4 text-gray-500 dark:text-gray-400">
                       <div className="flex items-center gap-2">
-                        <Calendar className="w-4 h-4" />
-                        <span className="font-medium text-sm">{exp.duration}</span>
+                        <Calendar className="w-3 h-3 sm:w-4 sm:h-4" />
+                        <span className="font-medium text-xs sm:text-sm">{exp.duration}</span>
                       </div>
                       <div className="flex items-center gap-2">
-                        <MapPin className="w-4 h-4" />
-                        <span className="font-medium text-sm">{exp.location}</span>
+                        <MapPin className="w-3 h-3 sm:w-4 sm:h-4" />
+                        <span className="font-medium text-xs sm:text-sm">{exp.location}</span>
                       </div>
                     </div>
 
-                    <div className="mb-4">
-                      <h4 className="text-base font-semibold text-gray-800 dark:text-white mb-3 flex items-center gap-2">
-                        <ChevronRight className="w-4 h-4 text-blue-500" />
+                    <div className="mb-3 sm:mb-4">
+                      <h4 className="text-sm sm:text-base font-semibold text-gray-800 dark:text-white mb-2 sm:mb-3 flex items-center gap-2">
+                        <ChevronRight className="w-3 h-3 sm:w-4 sm:h-4 text-blue-500" />
                         Key Responsibilities & Achievements:
                       </h4>
-                      <ul className="grid md:grid-cols-1 gap-2">
+                      <ul className="grid gap-2">
                         {exp.description.map((item, itemIndex) => (
                           <li 
                             key={itemIndex}
-                            className="text-gray-600 dark:text-gray-300 leading-relaxed flex items-start gap-3 text-sm"
+                            className="text-gray-600 dark:text-gray-300 leading-relaxed flex items-start gap-2 sm:gap-3 text-xs sm:text-sm"
                           >
-                            <div className="w-2 h-2 bg-gradient-to-r from-blue-500 to-blue-600 rounded-full mt-1.5 flex-shrink-0"></div>
+                            <div className="w-1.5 h-1.5 sm:w-2 sm:h-2 bg-gradient-to-r from-blue-500 to-blue-600 rounded-full mt-1.5 flex-shrink-0"></div>
                             <span className="leading-relaxed">{item}</span>
                           </li>
                         ))}
                       </ul>
                     </div>
 
-                    <div className="mb-4">
-                      <h4 className="text-base font-semibold text-gray-800 dark:text-white mb-3 flex items-center gap-2">
-                        <Award className="w-4 h-4 text-green-500" />
+                    <div className="mb-3 sm:mb-4">
+                      <h4 className="text-sm sm:text-base font-semibold text-gray-800 dark:text-white mb-2 sm:mb-3 flex items-center gap-2">
+                        <Award className="w-3 h-3 sm:w-4 sm:h-4 text-green-500" />
                         Key Achievements:
                       </h4>
-                      <div className="flex flex-wrap gap-2">
+                      <div className="flex flex-wrap gap-1.5 sm:gap-2">
                         {exp.achievements.map((achievement, index) => (
                           <span 
                             key={index}
-                            className="px-3 py-1.5 bg-green-100 dark:bg-green-900 text-green-700 dark:text-green-300 rounded-full font-medium text-sm border border-green-200 dark:border-green-800 shadow-sm"
+                            className="px-2 sm:px-3 py-1 sm:py-1.5 bg-transparent text-green-700 dark:text-green-300 rounded-full font-normal text-xs sm:text-sm border border-green-200 dark:border-green-800 shadow-sm"
                           >
                             {achievement}
                           </span>
@@ -148,15 +148,15 @@ const Experience = () => {
                     </div>
 
                     <div>
-                      <h4 className="text-base font-semibold text-gray-800 dark:text-white mb-3 flex items-center gap-2">
-                        <Code className="w-4 h-4 text-purple-500" />
+                      <h4 className="text-sm sm:text-base font-semibold text-gray-800 dark:text-white mb-2 sm:mb-3 flex items-center gap-2">
+                        <Code className="w-3 h-3 sm:w-4 sm:h-4 text-purple-500" />
                         Technologies & Tools:
                       </h4>
-                      <div className="flex flex-wrap gap-2">
+                      <div className="flex flex-wrap gap-1.5 sm:gap-2">
                         {exp.technologies.map((tech) => (
                           <span 
                             key={tech}
-                            className="px-3 py-1.5 bg-purple-100 dark:bg-purple-900 text-purple-700 dark:text-purple-300 rounded-full font-medium text-sm border border-purple-200 dark:border-purple-800 shadow-sm"
+                            className="px-2 sm:px-3 py-1 sm:py-1.5 bg-transparent text-purple-700 dark:text-purple-300 rounded-full font-medium text-xs sm:text-sm border border-purple-200 dark:border-purple-800 shadow-sm"
                           >
                             {tech}
                           </span>

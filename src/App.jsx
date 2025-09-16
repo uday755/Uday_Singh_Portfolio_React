@@ -11,7 +11,17 @@ import Contact from './components/Contact'
 
 function App() {
   const [darkMode, setDarkMode] = useState(true) // Default to dark mode
-  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false)
+  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(true)
+
+  // Initialize sidebar state based on screen size
+  useEffect(() => {
+    const isDesktop = window.innerWidth >= 1024 // lg breakpoint
+    if (isDesktop) {
+      setIsSidebarCollapsed(false) // Open on desktop by default
+    } else {
+      setIsSidebarCollapsed(true) // Collapsed on mobile by default
+    }
+  }, [])
 
   useEffect(() => {
     if (darkMode) {
@@ -38,7 +48,7 @@ function App() {
       />
       
       {/* Main Content with dynamic spacing for sidebar */}
-      <div className={`transition-all duration-300 ${isSidebarCollapsed ? 'ml-20' : 'ml-80'}`}>
+      <div className={`transition-all duration-300 ${isSidebarCollapsed ? 'ml-0 lg:ml-16' : 'ml-0 lg:ml-72'}`}>
         <main>
           <Hero />
           <Experience />
