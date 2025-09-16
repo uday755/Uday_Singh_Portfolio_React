@@ -14,7 +14,7 @@ const Footer = () => {
           {/* Back to Top Button */}
           <button
             onClick={scrollToTop}
-            className="inline-flex items-center justify-center w-12 h-12 bg-gradient-to-r from-primary-500 to-secondary-500 rounded-full hover:from-primary-600 hover:to-secondary-600 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-110 mb-8"
+                            className="inline-flex items-center justify-center w-12 h-12 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full hover:from-blue-600 hover:from-purple-600 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-110 mb-8"
             aria-label="Back to top"
           >
             <ArrowUp className="w-6 h-6" />

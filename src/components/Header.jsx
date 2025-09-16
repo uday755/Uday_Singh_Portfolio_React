@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
-import { Home, User, Code, Briefcase, FolderOpen, GraduationCap, Mail, ChevronLeft, ChevronRight } from 'lucide-react'
+import { Home, Code, Briefcase, FolderOpen, GraduationCap, Mail, ChevronLeft, ChevronRight, Moon, Sun } from 'lucide-react'
 
-const Header = () => {
+const Header = ({ darkMode, toggleDarkMode, onCollapseChange }) => {
   const [isCollapsed, setIsCollapsed] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [activeSection, setActiveSection] = useState('home')
@@ -10,7 +10,7 @@ const Header = () => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 50)
 
-      const sections = ['home', 'about', 'skills', 'experience', 'projects', 'education', 'contact']
+         const sections = ['home', 'experience', 'projects', 'skills', 'education', 'contact']
       const currentSection = sections.find(section => {
         const element = document.getElementById(section)
         if (element) {
@@ -28,15 +28,14 @@ const Header = () => {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
-  const navItems = [
-    { name: 'Home', href: '#home', icon: Home },
-    { name: 'About', href: '#about', icon: User },
-    { name: 'Skills', href: '#skills', icon: Code },
-    { name: 'Experience', href: '#experience', icon: Briefcase },
-    { name: 'Projects', href: '#projects', icon: FolderOpen },
-    { name: 'Education', href: '#education', icon: GraduationCap },
-    { name: 'Contact', href: '#contact', icon: Mail }
-  ]
+         const navItems = [
+           { name: 'Home', href: '#home', icon: Home },
+           { name: 'Experience', href: '#experience', icon: Briefcase },
+           { name: 'Projects', href: '#projects', icon: FolderOpen },
+           { name: 'Skills', href: '#skills', icon: Code },
+           { name: 'Education', href: '#education', icon: GraduationCap },
+           { name: 'Contact', href: '#contact', icon: Mail }
+         ]
 
   const handleNavClick = (href) => {
     const element = document.querySelector(href)
@@ -46,7 +45,12 @@ const Header = () => {
   }
 
   const toggleCollapse = () => {
-    setIsCollapsed(!isCollapsed)
+    const newCollapsedState = !isCollapsed
+    setIsCollapsed(newCollapsedState)
+    // Notify parent component of collapse state change
+    if (onCollapseChange) {
+      onCollapseChange(newCollapsedState)
+    }
   }
 
   return (
@@ -59,29 +63,31 @@ const Header = () => {
             {!isCollapsed && (
               <div>
                 <h3 className="text-base font-bold text-gray-800 dark:text-white">Uday Singh</h3>
-                <p className="text-xs text-gray-500 dark:text-gray-400">Software Engineer @ FirstHive</p>
+                <p className="text-xs text-gray-500 dark:text-gray-400">Software Engineer @ <span className="font-semibold">FirstHive</span></p>
+                <p className="text-xs text-gray-500 dark:text-gray-400">B.Tech CSE @ <span className="font-semibold">IIT Guwahati</span></p>
               </div>
             )}
-            {/* <div className={`${isCollapsed ? 'mx-auto' : ''}`}>
-              <div className="w-10 h-10 bg-gradient-to-r from-primary-500 to-secondary-500 rounded-full flex items-center justify-center text-white font-bold text-sm">
-                US
+            {isCollapsed && (
+              <div className="mx-auto">
+                <div className="w-10 h-10 bg-gradient-to-tl from-blue-700 to-blue-900 rounded-full flex items-center justify-center text-white font-bold text-sm">
+                  US
+                </div>
               </div>
-            </div> */}
+            )}
           </div>
 
-          {/* Collapse Toggle Icon */}
+          {/* Collapse Toggle Icon - positioned in the middle of the header */}
           <button
             onClick={toggleCollapse}
-            className="absolute top-2 right-2 p-1 rounded-full bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 transition-all"
+            className="absolute -right-3 top-1/2 transform -translate-y-1/2 w-6 h-6 bg-gray-900 rounded-full border-2 border-gray-200 dark:border-gray-700 shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center hover:scale-110"
             aria-label={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
           >
             {isCollapsed ? (
-              <ChevronRight className="w-4 h-4 text-black dark:text-white" />
+              <ChevronRight className="w-3 h-3 text-white" />
             ) : (
-              <ChevronLeft className="w-4 h-4 text-black dark:text-white" />
+              <ChevronLeft className="w-3 h-3 text-white" />
             )}
           </button>
-
         </div>
 
         {/* Navigation Items */}
@@ -92,14 +98,14 @@ const Header = () => {
                 key={item.name}
                 onClick={() => handleNavClick(item.href)}
                 className={`w-full flex items-center gap-3 px-3 py-3 rounded-lg text-sm transition-all duration-200 group relative ${activeSection === item.href.substring(1)
-                    ? 'text-primary-600 dark:text-primary-400 bg-primary-50 dark:bg-primary-900/20 shadow'
-                    : 'text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 hover:bg-gray-50 dark:hover:bg-gray-800'
+                    ? 'text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/20 shadow'
+                    : 'text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-gray-50 dark:hover:bg-gray-800'
                   }`}
                 title={isCollapsed ? item.name : ''}
               >
                 <div className={`p-1 rounded-lg transition-all duration-200 ${activeSection === item.href.substring(1)
-                    ? 'bg-primary-500 text-white'
-                    : 'bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-400 group-hover:bg-primary-100 dark:group-hover:bg-primary-900/30 group-hover:text-primary-600 dark:group-hover:text-primary-400'
+                    ? 'bg-blue-500 text-white'
+                    : 'bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-400 group-hover:bg-blue-100 dark:group-hover:bg-blue-900/30 group-hover:text-blue-600 dark:group-hover:text-blue-400'
                   }`}>
                   <item.icon className="w-4 h-4" />
                 </div>
@@ -118,18 +124,24 @@ const Header = () => {
             <h1 className="text-base font-semibold text-gray-800 dark:text-white capitalize">
               {activeSection === 'home' ? 'Portfolio' : activeSection}
             </h1>
-            <div className="hidden sm:flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400">
-              <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
-              <span>Available for hire</span>
+            <div className="flex items-center gap-4">
+              {/* Theme Toggle Button */}
+              <button
+                onClick={toggleDarkMode}
+                className="p-2 bg-white dark:bg-gray-800 rounded-lg shadow-md hover:shadow-lg transition-all duration-300 border border-gray-200 dark:border-gray-700"
+                aria-label="Toggle dark mode"
+              >
+                {darkMode ? (
+                  <Sun className="w-4 h-4 text-yellow-500" />
+                ) : (
+                  <Moon className="w-4 h-4 text-gray-600" />
+                )}
+              </button>
             </div>
           </div>
+
         </div>
-        <div className="absolute bottom-0 left-0 right-0 h-1 bg-gray-200 dark:bg-gray-700">
-          <div
-            className="h-full bg-gradient-to-r from-primary-500 to-secondary-500 transition-all duration-300"
-            style={{ width: `${Math.min(100, (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100)}%` }}
-          ></div>
-        </div>
+
       </header>
 
       {/* Content Wrapper */}
@@ -141,3 +153,4 @@ const Header = () => {
 }
 
 export default Header
+

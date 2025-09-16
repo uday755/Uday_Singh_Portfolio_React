@@ -1,123 +1,99 @@
-import { Code, Database, Server, Smartphone, Globe, Settings } from 'lucide-react'
+import { Code, Database, Server, Smartphone, Globe, Settings, Star, TrendingUp, FileCode, Monitor, Cloud, Wrench } from 'lucide-react'
 
 const Skills = () => {
-  const skillCategories = [
-    {
-      icon: Code,
-      title: 'Frontend Development',
-      skills: [
-        'React.js',
-        'Redux',
-        'Redux Toolkit',
-        'Tailwind CSS',
-        'React Bootstrap',
-        'Bootstrap',
-        'JavaScript (ES6+)',
-        'HTML5 & CSS3',
-      ]
-    },
-    {
-      icon: Server,
-      title: 'Backend Development',
-      skills: [
-        'Spring Boot',
-        'Java',
-        'Node.js',
-        'Express.js',
-        'Spring MVC',
-        'REST APIs',
-      ]
-    },
-    {
-      icon: Database,
-      title: 'Database & Cloud',
-      skills: [
-        'MongoDB',
-        'MySQL',
-        'AWS',
-        'Firebase',
-      ]
-    },
-    {
-      icon: Settings,
-      title: 'Tools & Others',
-      skills: [
-        'Git & GitHub',
-        'Webpack',
-        'Jest',
-        'Figma',
-        'Agile/Scrum',
-        'CI/CD',
-        'Linux',
-        'Postman'
-      ]
-    }
-  ]
-
   return (
-    <section id="skills" className="py-20 bg-gray-50 dark:bg-gray-900">
+    <section id="skills" className="py-12 bg-gray-50 dark:bg-gray-900">
       <div className="container mx-auto px-6">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-800 dark:text-white mb-4">
-            Skills & Expertise
+        <div className="text-center mb-12">
+          <h2 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-3">
+            Technical Skills & Expertise
           </h2>
-          <p className="text-gray-600 dark:text-gray-400 text-lg max-w-2xl mx-auto">
-            A comprehensive overview of my technical skills and areas of expertise.
+          <p className="text-gray-500 dark:text-gray-400 text-sm max-w-2xl mx-auto">
+            A comprehensive overview of my technical skills across multiple domains of software development.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
-          {skillCategories.map((category, index) => (
-            <div 
-              key={index}
-              className="bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 animate-slide-up"
-              style={{ animationDelay: `${index * 0.1}s` }}
-            >
-              <div className="flex items-center mb-6">
-                <div className="p-3 bg-gradient-to-r from-primary-500 to-secondary-500 rounded-lg mr-4">
-                  <category.icon className="w-6 h-6 text-white" />
-                </div>
-                <h3 className="text-xl font-bold text-gray-800 dark:text-white">
-                  {category.title}
-                </h3>
-              </div>
-
-              <div className="grid grid-cols-2 gap-3">
-                {category.skills.map((skill, skillIndex) => (
-                  <div 
-                    key={skillIndex}
-                    className="bg-gray-50 dark:bg-gray-700 px-4 py-3 rounded-lg text-center hover:bg-gradient-to-r hover:from-primary-50 hover:to-secondary-50 dark:hover:from-primary-900/20 dark:hover:to-secondary-900/20 transition-all duration-300 transform hover:scale-105"
-                  >
-                    <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
-                      {skill}
-                    </span>
-                  </div>
-                ))}
-              </div>
+        {/* Main Skills Grid */}
+        <div className="max-w-4xl mx-auto">
+          <div className="space-y-8">
+            {/* Programming Languages */}
+            <div className="bg-white dark:bg-gray-800 rounded-lg p-6 border border-gray-200 dark:border-gray-700">
+              <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
+                <FileCode className="w-5 h-5 text-blue-500" />
+                Programming Languages
+              </h3>
+              <p className="text-gray-600 dark:text-gray-400">
+                Java, JavaScript, TypeScript, C/C++, SQL
+              </p>
             </div>
-          ))}
+
+            {/* Frontend Development */}
+            <div className="bg-white dark:bg-gray-800 rounded-lg p-6 border border-gray-200 dark:border-gray-700">
+              <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
+                <Monitor className="w-5 h-5 text-green-500" />
+                Frontend Development
+              </h3>
+              <p className="text-gray-600 dark:text-gray-400">
+                React.js, Redux & Redux Toolkit, HTML5 & CSS3, Tailwind CSS, Bootstrap, Webpack & Vite
+              </p>
+            </div>
+
+            {/* Backend Development */}
+            <div className="bg-white dark:bg-gray-800 rounded-lg p-6 border border-gray-200 dark:border-gray-700">
+              <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
+                <Server className="w-5 h-5 text-purple-500" />
+                Backend Development
+              </h3>
+              <p className="text-gray-600 dark:text-gray-400">
+                Spring Boot, Spring MVC, Node.js, Express.js, RESTful APIs
+              </p>
+            </div>
+
+            {/* Database & Cloud */}
+            <div className="bg-white dark:bg-gray-800 rounded-lg p-6 border border-gray-200 dark:border-gray-700">
+              <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
+                <Database className="w-5 h-5 text-orange-500" />
+                Database & Cloud
+              </h3>
+              <p className="text-gray-600 dark:text-gray-400">
+                MongoDB, MySQL, PostgreSQL, AWS (Basics)
+              </p>
+            </div>
+
+            {/* Development Tools */}
+            <div className="bg-white dark:bg-gray-800 rounded-lg p-6 border border-gray-200 dark:border-gray-700">
+              <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
+                <Wrench className="w-5 h-5 text-indigo-500" />
+                Development Tools
+              </h3>
+              <p className="text-gray-600 dark:text-gray-400">
+                Git & GitHub, Postman, VS Code & Cursor, IntelliJ IDEA, Jira
+              </p>
+            </div>
+
+            {/* Deployment & Others */}
+            <div className="bg-white dark:bg-gray-800 rounded-lg p-6 border border-gray-200 dark:border-gray-700">
+              <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
+                <Cloud className="w-5 h-5 text-teal-500" />
+                Deployment & Others
+              </h3>
+              <p className="text-gray-600 dark:text-gray-400">
+                Netlify, Render, CI/CD, Agile/Scrum
+              </p>
+            </div>
+          </div>
         </div>
 
-        {/* Additional Skills Section */}
-        <div className="mt-16">
-          <h3 className="text-2xl font-bold text-gray-800 dark:text-white mb-8 text-center">
-            Additional Technologies
-          </h3>
-          
-          <div className="flex flex-wrap justify-center gap-4 max-w-4xl mx-auto">
-            {[
-              'Sass/SCSS', 'Bootstrap', 'Material-UI', 'Styled Components',
-              'Socket.io', 'JWT', 'OAuth', 'Stripe API', 'PayPal API',
-              'Elasticsearch', 'RabbitMQ', 'Nginx', 'Apache', 'Vercel',
-              'Netlify', 'Heroku', 'DigitalOcean'
-            ].map((tech, index) => (
-              <span 
-                key={index}
-                className="px-4 py-2 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-full text-sm font-medium shadow-md hover:shadow-lg transition-all duration-300 transform hover:scale-105 hover:bg-gradient-to-r hover:from-primary-500 hover:to-secondary-500 hover:text-white"
-              >
-                {tech}
-              </span>
-            ))}
+        {/* Additional Skills */}
+        <div className="mt-12 text-center">
+          <div className="bg-white dark:bg-gray-800 rounded-lg p-6 border border-gray-200 dark:border-gray-700 max-w-4xl mx-auto">
+            <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4 flex items-center justify-center gap-2">
+              <TrendingUp className="w-5 h-5 text-blue-500" />
+              Additional Skills & Knowledge
+            </h3>
+            <p className="text-gray-600 dark:text-gray-400">
+              Context API, Axios, Redux, Bootstrap, Git, Jira, Agile, OOP, DSA, Object Oriented Programming, Data Structures, Algorithms, Computer Networks, Operating Systems, Computer Architecture, Software Engineering
+            </p>
           </div>
         </div>
       </div>

@@ -1,4 +1,4 @@
-import { Briefcase, Calendar, MapPin, ChevronRight } from 'lucide-react'
+import { Briefcase, Calendar, MapPin, ChevronRight, Building, Award, Users, Shield, Code, Zap } from 'lucide-react'
 
 const Experience = () => {
   const experiences = [
@@ -9,13 +9,14 @@ const Experience = () => {
       period: 'May 2024 — Present',
       duration: 'Current',
       description: [
-        'Developed a secure and scalable YES Bank DSA onboarding platform front-end using React.js, Redux Toolkit, Tailwind CSS, JavaScript, and React Bootstrap, reducing development time by 30%',
-        'Implemented robust security measures including React Router-based page authorization, session management, SSO integration, OTP verification, and resolved privilege escalation vulnerabilities',
-        'Integrated complex verification workflows including Aadhaar (VID), PAN, GST checks, as well as Experian, Hunter, and AMLOCK verifications for DSAs and partners',
-        'Built advanced DSA application flows with dynamic forms, document uploads with strict validations, and automated PDF generation using jsPDF',
-        'Collaborated in an Agile setup using JIRA and Figma, managed complex data flows with Axios and fetch, and enhanced UX through smooth document handling and conditional rendering'
+        'Developed a secure and scalable Direct Selling Agents (DSA) onboarding platform using React.js, Redux Toolkit, Tailwind CSS, JavaScript, and React Bootstrap, reducing development time by 30%',
+        'Implemented robust security measures including React Router-based page authorization, Session management, HttpOnly cookies, Microsoft SSO integration, OTP verification (Karix, Hag APIs), and resolved vertical privilege escalation vulnerabilities',
+        'Integrated complex verification workflows (Aadhaar, PAN, GST, Experian, Hunter, AMLOCK) for regulatory compliance and user onboarding',
+        'Built advanced DSA application flows with dynamic forms, preview/edit features, document uploads, and automated PDF generation using jsPDF',
+        'Collaborated in an Agile setup using JIRA and Figma, managing complex data flows with Axios and fetch, and improving UX through smooth document handling and conditional rendering'
       ],
-      technologies: ['React.js', 'Redux Toolkit', 'Tailwind CSS', 'JavaScript', 'React Bootstrap', 'Axios', 'jsPDF'],
+      technologies: ['React.js', 'Redux Toolkit', 'Tailwind CSS', 'JavaScript', 'React Bootstrap', 'Axios', 'jsPDF', 'Spring Boot', 'Java'],
+      achievements: ['30% development time reduction', 'Enhanced security measures', 'Regulatory compliance integration'],
       current: true
     },
     {
@@ -26,28 +27,37 @@ const Experience = () => {
       duration: '2 months',
       description: [
         'Worked as a Full Stack Developer intern, developing the core company page application using React.js, Node.js, Express, MongoDB, and Tailwind CSS',
-        'Showcased courses and enhanced user experience through modern UI and backend integration'
+        'Showcased courses and enhanced user experience through modern UI and backend integration',
+        'Implemented responsive design and optimized performance for better user engagement'
       ],
-      technologies: ['React.js', 'Node.js', 'Express', 'MongoDB', 'Tailwind CSS'],
+      technologies: ['React.js', 'Node.js', 'Express', 'MongoDB', 'Tailwind CSS', 'JavaScript'],
+      achievements: ['Full-stack development experience', 'Modern UI implementation', 'Performance optimization'],
       current: false
     }
   ]
 
+  const skills = [
+    { icon: Code, label: 'Frontend Development', count: 'React.js, Redux, Tailwind CSS' },
+    { icon: Shield, label: 'Security Implementation', count: 'SSO, OTP, Authorization' },
+    { icon: Users, label: 'User Experience', count: 'Dynamic Forms, Document Handling' },
+    { icon: Zap, label: 'Performance', count: '30% Time Reduction, Optimization' }
+  ]
+
   return (
-    <section id="experience" className="py-20 bg-white dark:bg-gray-800">
+    <section id="experience" className="py-12 bg-white dark:bg-gray-800">
       <div className="container mx-auto px-6">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-800 dark:text-white mb-4">
-            Work Experience
+        <div className="text-center mb-8">
+          <h2 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-3">
+            Professional Experience
           </h2>
-          <p className="text-gray-600 dark:text-gray-400 text-lg max-w-2xl mx-auto">
-            My professional journey and the roles that have shaped my career.
+          <p className="text-gray-500 dark:text-gray-400 text-sm max-w-2xl mx-auto">
+            My professional journey and the roles that have shaped my career in software development.
           </p>
         </div>
 
         <div className="max-w-6xl mx-auto">
           <div className="relative">
-            <div className="absolute left-6 top-0 bottom-0 w-0.5 bg-gradient-to-b from-primary-500 via-primary-400 to-secondary-500"></div>
+            <div className="absolute left-6 top-0 bottom-0 w-0.5 bg-gradient-to-b from-blue-500 via-purple-500 to-green-500"></div>
 
             {experiences.map((exp, index) => (
               <div 
@@ -58,76 +68,95 @@ const Experience = () => {
                   <div className={`w-6 h-6 rounded-full border-4 border-white dark:border-gray-800 ${
                     exp.current 
                       ? 'bg-gradient-to-r from-green-400 to-green-500 animate-pulse' 
-                      : 'bg-gradient-to-r from-primary-500 to-secondary-500'
+                      : 'bg-gradient-to-r from-blue-500 to-purple-500'
                   }`}></div>
                 </div>
 
                 <div className="w-full ml-16">
-                  <div className="bg-gray-50 dark:bg-gray-700 p-8 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 animate-slide-up group">
-                    <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between mb-6">
+                  <div className="bg-gray-50 dark:bg-gray-700 p-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 animate-slide-up group border border-gray-200 dark:border-gray-600">
+                    <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between mb-4">
                       <div className="flex-1">
-                        <div className="flex items-center gap-3 mb-3">
-                          <h3 className="text-2xl font-bold text-gray-800 dark:text-white group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors duration-200">
+                        <div className="flex items-center gap-3 mb-2">
+                          <h3 className="text-xl font-bold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors duration-200">
                             {exp.title}
                           </h3>
                           {exp.current && (
-                            <span className="px-3 py-1 bg-green-100 dark:bg-green-900 text-green-700 dark:text-green-300 text-sm font-medium rounded-full animate-pulse">
+                            <span className="px-2 py-1 bg-green-100 dark:bg-green-900 text-green-700 dark:text-green-300 text-xs font-medium rounded-full animate-pulse">
                               Current Position
                             </span>
                           )}
                         </div>
-                        <p className="text-primary-600 dark:text-primary-400 font-semibold text-lg mb-4 flex items-center gap-2">
-                          <Briefcase className="w-5 h-5" />
+                        <p className="text-blue-600 dark:text-blue-400 font-semibold text-base mb-3 flex items-center gap-2">
+                          <Building className="w-4 h-4" />
                           {exp.company}
                         </p>
                       </div>
 
                       <div className="lg:ml-6">
-                        <div className="inline-flex items-center bg-white dark:bg-gray-800 px-4 py-2 rounded-lg shadow-md border border-gray-200 dark:border-gray-600">
-                          <span className="text-primary-600 dark:text-primary-400 font-semibold">
+                        <div className="inline-flex items-center bg-white dark:bg-gray-800 px-3 py-1.5 rounded-lg shadow-md border border-gray-200 dark:border-gray-600">
+                          <span className="text-blue-600 dark:text-blue-400 font-semibold text-sm">
                             {exp.period}
                           </span>
                         </div>
                       </div>
                     </div>
 
-                    <div className="flex flex-wrap gap-6 mb-6 text-gray-500 dark:text-gray-400">
+                    <div className="flex flex-wrap gap-4 mb-4 text-gray-500 dark:text-gray-400">
                       <div className="flex items-center gap-2">
-                        <Calendar className="w-5 h-5" />
-                        <span className="font-medium">{exp.duration}</span>
+                        <Calendar className="w-4 h-4" />
+                        <span className="font-medium text-sm">{exp.duration}</span>
                       </div>
                       <div className="flex items-center gap-2">
-                        <MapPin className="w-5 h-5" />
-                        <span className="font-medium">{exp.location}</span>
+                        <MapPin className="w-4 h-4" />
+                        <span className="font-medium text-sm">{exp.location}</span>
                       </div>
                     </div>
 
-                    <div className="mb-6">
-                      <h4 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+                    <div className="mb-4">
+                      <h4 className="text-base font-semibold text-gray-800 dark:text-white mb-3 flex items-center gap-2">
+                        <ChevronRight className="w-4 h-4 text-blue-500" />
                         Key Responsibilities & Achievements:
                       </h4>
-                      <ul className="grid md:grid-cols-2 gap-3">
+                      <ul className="grid md:grid-cols-1 gap-2">
                         {exp.description.map((item, itemIndex) => (
                           <li 
                             key={itemIndex}
-                            className="text-gray-600 dark:text-gray-300 leading-relaxed flex items-start gap-3 p-3 bg-white dark:bg-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-500 transition-colors duration-200"
+                            className="text-gray-600 dark:text-gray-300 leading-relaxed flex items-start gap-3 text-sm"
                           >
-                            <ChevronRight className="w-5 h-5 text-primary-500 mt-0.5 flex-shrink-0" />
-                            <span>{item}</span>
+                            <div className="w-2 h-2 bg-gradient-to-r from-blue-500 to-blue-600 rounded-full mt-1.5 flex-shrink-0"></div>
+                            <span className="leading-relaxed">{item}</span>
                           </li>
                         ))}
                       </ul>
                     </div>
 
+                    <div className="mb-4">
+                      <h4 className="text-base font-semibold text-gray-800 dark:text-white mb-3 flex items-center gap-2">
+                        <Award className="w-4 h-4 text-green-500" />
+                        Key Achievements:
+                      </h4>
+                      <div className="flex flex-wrap gap-2">
+                        {exp.achievements.map((achievement, index) => (
+                          <span 
+                            key={index}
+                            className="px-3 py-1.5 bg-green-100 dark:bg-green-900 text-green-700 dark:text-green-300 rounded-full font-medium text-sm border border-green-200 dark:border-green-800 shadow-sm"
+                          >
+                            {achievement}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
                     <div>
-                      <h4 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+                      <h4 className="text-base font-semibold text-gray-800 dark:text-white mb-3 flex items-center gap-2">
+                        <Code className="w-4 h-4 text-purple-500" />
                         Technologies & Tools:
                       </h4>
-                      <div className="flex flex-wrap gap-3">
+                      <div className="flex flex-wrap gap-2">
                         {exp.technologies.map((tech) => (
                           <span 
                             key={tech}
-                            className="px-4 py-2 bg-primary-100 dark:bg-primary-900 text-primary-700 dark:text-primary-300 rounded-full font-medium hover:bg-primary-200 dark:hover:bg-primary-800 transition-all duration-200 transform hover:scale-105 shadow-sm"
+                            className="px-3 py-1.5 bg-purple-100 dark:bg-purple-900 text-purple-700 dark:text-purple-300 rounded-full font-medium text-sm border border-purple-200 dark:border-purple-800 shadow-sm"
                           >
                             {tech}
                           </span>
@@ -140,19 +169,9 @@ const Experience = () => {
             ))}
           </div>
 
-          <div className="mt-12 text-center">
-            <div className="inline-flex items-center gap-6 bg-gray-50 dark:bg-gray-700 px-8 py-4 rounded-xl shadow-md">
-              <div className="flex items-center gap-3">
-                <div className="w-4 h-4 bg-gradient-to-r from-green-400 to-green-500 rounded-full animate-pulse"></div>
-                <span className="font-medium text-gray-600 dark:text-gray-300">Current Position</span>
-              </div>
-              <div className="w-px h-8 bg-gray-300 dark:bg-gray-600"></div>
-              <div className="flex items-center gap-3">
-                <div className="w-4 h-4 bg-gradient-to-r from-primary-500 to-secondary-500 rounded-full"></div>
-                <span className="font-medium text-gray-600 dark:text-gray-300">Previous Roles</span>
-              </div>
-            </div>
-          </div>
+
+
+
         </div>
       </div>
     </section>
