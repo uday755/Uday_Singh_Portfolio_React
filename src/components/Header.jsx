@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { Home, Code, Briefcase, FolderOpen, GraduationCap, Mail, ChevronLeft, ChevronRight, Moon, Sun } from 'lucide-react'
+import { Home, Code, Briefcase, FolderOpen, GraduationCap, Mail, ChevronLeft, ChevronRight, Moon, Sun, Github, Linkedin, Globe, Twitter, Instagram } from 'lucide-react'
 
 const Header = ({ darkMode, toggleDarkMode, onCollapseChange }) => {
   const [isCollapsed, setIsCollapsed] = useState(true)
@@ -62,6 +62,54 @@ const Header = ({ darkMode, toggleDarkMode, onCollapseChange }) => {
            { name: 'Contact', href: '#contact', icon: Mail }
          ]
 
+         const codingLinks = [
+           {
+             icon: Github,
+             label: 'GitHub',
+             url: 'https://github.com/uday755',
+             color: 'hover:text-gray-800 dark:hover:text-white'
+           },
+           {
+             icon: Code,
+             label: 'LeetCode',
+             url: 'https://leetcode.com/uday755/',
+             color: 'hover:text-orange-600'
+           },
+           {
+             icon: Globe,
+             label: 'GeeksforGeeks',
+             url: 'https://auth.geeksforgeeks.org/user/uday755',
+             color: 'hover:text-green-600'
+           }
+         ]
+
+         const socialLinks = [
+           {
+             icon: Linkedin,
+             label: 'LinkedIn',
+             url: 'https://linkedin.com/in/uday-singh-69025723a',
+             color: 'hover:text-blue-600',
+             showOnMobile: true,
+             showOnDesktop: true
+           },
+           {
+             icon: Twitter,
+             label: 'Twitter/X',
+             url: 'https://twitter.com/udaysingh755',
+             color: 'hover:text-blue-400',
+             showOnMobile: true,
+             showOnDesktop: true
+           },
+           {
+             icon: Instagram,
+             label: 'Instagram',
+             url: 'https://instagram.com/udaysingh755',
+             color: 'hover:text-pink-500',
+             showOnMobile: true,
+             showOnDesktop: false
+           }
+         ]
+
   const handleNavClick = (href) => {
     const element = document.querySelector(href)
     if (element) {
@@ -92,7 +140,7 @@ const Header = ({ darkMode, toggleDarkMode, onCollapseChange }) => {
       {/* Sidebar - Hidden on mobile, visible on lg+ screens */}
       <div className={`hidden lg:block fixed top-0 left-0 h-full bg-white dark:bg-gray-900 shadow-2xl transition-all duration-300 ease-in-out z-40 border-r border-gray-200 dark:border-gray-700 ${
         isCollapsed ? 'w-16' : 'w-72'
-      }`}>
+      } flex flex-col`}>
         {/* Sidebar Header */}
         <div className={`border-b border-gray-200 dark:border-gray-700 relative ${isCollapsed ? 'p-2' : 'p-4'}`}>
           <div className="flex items-center justify-center">
@@ -122,9 +170,10 @@ const Header = ({ darkMode, toggleDarkMode, onCollapseChange }) => {
           </button>
         </div>
 
-        {/* Navigation Items */}
-        <div className={`flex-1 overflow-y-auto ${isCollapsed ? 'p-2' : 'p-3'}`}>
-          <nav className="space-y-1">
+        {/* Main Content Area with Navigation and Social Links */}
+        <div className={`flex-1 flex flex-col justify-between min-h-0 ${isCollapsed ? 'p-2' : 'p-3'}`}>
+          {/* Navigation Items */}
+          <nav className="space-y-1 overflow-y-auto">
             {navItems.map(item => (
               <button
                 key={item.name}
@@ -133,15 +182,15 @@ const Header = ({ darkMode, toggleDarkMode, onCollapseChange }) => {
                   isCollapsed ? 'justify-center px-2 py-3' : 'gap-3 px-3 py-3'
                 } ${
                   activeSection === item.href.substring(1)
-                    ? 'text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/20 shadow'
-                    : 'text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-gray-50 dark:hover:bg-gray-800'
+                    ? 'text-blue-600 dark:text-blue-400'
+                    : 'text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-gray-100 dark:hover:bg-gray-800'
                 }`}
                 title={isCollapsed ? item.name : ''}
               >
                 <div className={`p-1 rounded-lg transition-all duration-200 ${
                   activeSection === item.href.substring(1)
                     ? 'bg-blue-500 text-white'
-                    : 'bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-400 group-hover:bg-blue-100 dark:group-hover:bg-blue-900/30 group-hover:text-blue-600 dark:group-hover:text-blue-400'
+                    : 'bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-400 group-hover:text-blue-600 dark:group-hover:text-blue-400'
                 }`}>
                   <item.icon className="w-4 h-4" />
                 </div>
@@ -149,13 +198,64 @@ const Header = ({ darkMode, toggleDarkMode, onCollapseChange }) => {
               </button>
             ))}
           </nav>
+
+          {/* Coding and Social Links - Pushed to Bottom */}
+          <div className="border-t border-gray-200 dark:border-gray-700 pt-6 mt-6 space-y-6">
+            {/* Coding Platforms */}
+            <div>
+              {!isCollapsed && (
+                <p className="text-sm font-medium text-black dark:text-white mb-3">Coding Platforms</p>
+              )}
+              <div className={`${isCollapsed ? 'flex flex-col items-center space-y-3' : 'flex flex-col space-y-2'}`}>
+                {codingLinks.map((coding, index) => (
+                  <a
+                    key={index}
+                    href={coding.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`text-gray-500 dark:text-gray-400 ${coding.color} transition-colors duration-200 ${
+                      isCollapsed ? '' : 'flex items-center gap-2'
+                    }`}
+                    title={coding.label}
+                  >
+                    <coding.icon className="w-5 h-5" />
+                    {!isCollapsed && <span className="text-sm">{coding.label}</span>}
+                  </a>
+                ))}
+              </div>
+            </div>
+
+            {/* Social Media */}
+            <div>
+              {!isCollapsed && (
+                <p className="text-sm font-medium text-black dark:text-white mb-3">Social Media</p>
+              )}
+              <div className={`${isCollapsed ? 'flex flex-col items-center space-y-3' : 'flex flex-col space-y-2'}`}>
+                {socialLinks.filter(social => social.showOnDesktop).map((social, index) => (
+                  <a
+                    key={index}
+                    href={social.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`text-gray-500 dark:text-gray-400 ${social.color} transition-colors duration-200 ${
+                      isCollapsed ? '' : 'flex items-center gap-2'
+                    }`}
+                    title={social.label}
+                  >
+                    <social.icon className="w-5 h-5" />
+                    {!isCollapsed && <span className="text-sm">{social.label}</span>}
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
       {/* Mobile Navigation Menu - Only visible on mobile */}
       <div className={`lg:hidden fixed top-0 left-0 h-full bg-white dark:bg-gray-900 shadow-2xl transition-all duration-300 ease-in-out z-40 border-r border-gray-200 dark:border-gray-700 ${
         isCollapsed ? '-translate-x-full' : 'translate-x-0 w-64'
-      }`}>
+      } flex flex-col`}>
         {/* Mobile Sidebar Header */}
         <div className="p-4 border-b border-gray-200 dark:border-gray-700 relative">
           <div className="flex items-center justify-between">
@@ -176,9 +276,10 @@ const Header = ({ darkMode, toggleDarkMode, onCollapseChange }) => {
           </button>
         </div>
 
-        {/* Mobile Navigation Items */}
-        <div className="p-3 flex-1 overflow-y-auto">
-          <nav className="space-y-1">
+        {/* Mobile Main Content Area with Navigation and Social Links */}
+        <div className="p-3 flex-1 flex flex-col justify-between min-h-0">
+          {/* Mobile Navigation Items */}
+          <nav className="space-y-1 overflow-y-auto">
             {navItems.map(item => (
               <button
                 key={item.name}
@@ -188,14 +289,14 @@ const Header = ({ darkMode, toggleDarkMode, onCollapseChange }) => {
                 }}
                 className={`w-full flex items-center gap-3 px-3 py-3 rounded-lg text-sm transition-all duration-200 group relative ${
                   activeSection === item.href.substring(1)
-                    ? 'text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/20 shadow'
-                    : 'text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-gray-50 dark:hover:bg-gray-800'
+                    ? 'text-blue-600 dark:text-blue-400'
+                    : 'text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-gray-100 dark:hover:bg-gray-800'
                 }`}
               >
                 <div className={`p-1 rounded-lg transition-all duration-200 ${
                   activeSection === item.href.substring(1)
                     ? 'bg-blue-500 text-white'
-                    : 'bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-400 group-hover:bg-blue-100 dark:group-hover:bg-blue-900/30 group-hover:text-blue-600 dark:group-hover:text-blue-400'
+                    : 'bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-400 group-hover:text-blue-600 dark:group-hover:text-blue-400'
                 }`}>
                   <item.icon className="w-4 h-4" />
                 </div>
@@ -203,6 +304,47 @@ const Header = ({ darkMode, toggleDarkMode, onCollapseChange }) => {
               </button>
             ))}
           </nav>
+          
+          {/* Mobile Coding and Social Links - Pushed to Bottom */}
+          <div className="border-t border-gray-200 dark:border-gray-700 pt-6 mt-6 space-y-6">
+            {/* Mobile Coding Platforms */}
+            <div>
+              <p className="text-sm font-medium text-black dark:text-white mb-3">Coding Platforms</p>
+              <div className="flex flex-col space-y-2">
+                {codingLinks.map((coding, index) => (
+                  <a
+                    key={index}
+                    href={coding.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`flex items-center gap-2 text-gray-500 dark:text-gray-400 ${coding.color} transition-colors duration-200`}
+                  >
+                    <coding.icon className="w-5 h-5" />
+                    <span className="text-sm">{coding.label}</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+
+            {/* Mobile Social Media */}
+            <div>
+              <p className="text-sm font-medium text-black dark:text-white mb-3">Social Media</p>
+              <div className="flex flex-col space-y-2">
+                {socialLinks.filter(social => social.showOnMobile).map((social, index) => (
+                  <a
+                    key={index}
+                    href={social.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`flex items-center gap-2 text-gray-500 dark:text-gray-400 ${social.color} transition-colors duration-200`}
+                  >
+                    <social.icon className="w-5 h-5" />
+                    <span className="text-sm">{social.label}</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 

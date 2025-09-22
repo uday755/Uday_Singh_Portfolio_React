@@ -1,97 +1,111 @@
-import { Code, Database, Server, Smartphone, Globe, Settings, Star, TrendingUp, FileCode, Monitor, Cloud, Wrench } from 'lucide-react'
+import React from 'react'
+import { useState, useEffect } from 'react'
 
 const Skills = () => {
+  const [visibleCards, setVisibleCards] = useState(new Set())
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setVisibleCards(prev => new Set([...prev, entry.target.dataset.index]))
+          }
+        })
+      },
+      { threshold: 0.1 }
+    )
+
+    const cards = document.querySelectorAll('[data-index]')
+    cards.forEach(card => observer.observe(card))
+
+    return () => observer.disconnect()
+  }, [])
+
+  const skillCategories = [
+    {
+      title: "Programming Languages",
+      skills: ["JavaScript (ES6+)", "TypeScript", "Java", "C/C++", "SQL"]
+    },
+    {
+      title: "Frontend Development",
+      skills: ["React.js", "TanStack Query (React Query)", "JavaScript/TypeScript", "HTML5", "CSS3", "Tailwind CSS", "Shadcn", "Redux", "Zustand", "Context API", "React Router", "React Hook Form", "Recharts", "Bootstrap"]
+    },
+    {
+      title: "Backend Development",
+      skills: ["Node.js", "Express.js", "RESTful APIs", "Java", "Spring Boot", "Spring MVC"]
+    },
+    {
+      title: "Database Technologies",
+      skills: ["PostgreSQL", "MySQL", "MongoDB", "H2 Database"]
+    },
+    {
+      title: "Development Tools & AI",
+      skills: ["Git/GitHub", "Vite", "NPM", "Yarn", "Figma", "ESLint", "Prettier", "Husky", "Webpack", "Babel", "Postman", "VS Code", "Cursor", "IntelliJ IDEA", "Claude", "GitHub Copilot", "AWS (Basics)", "Jira", "GitLab CI/CD"]
+    },
+    {
+      title: "Cloud & Deployment",
+      skills: ["AWS (Basics)", "GitLab CI/CD", "Netlify", "Render", "Agile/Scrum"]
+    }
+  ]
+
   return (
-    <section id="skills" className="py-6 sm:py-8 bg-gray-50 dark:bg-gray-900">
+    <section id="skills" className="py-12 sm:py-16 lg:py-20 bg-white dark:bg-gray-900">
       <div className="container mx-auto px-4 sm:px-6">
-        <div className="text-center mb-6 sm:mb-8">
-          <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-2">
-            Technical Skills & Expertise
+        <div className="text-center mb-12 sm:mb-16">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-4">
+            Technical Skills
           </h2>
-          <p className="text-gray-500 dark:text-gray-400 text-xs sm:text-sm max-w-2xl mx-auto px-4">
-            A comprehensive overview of my technical skills across multiple domains of software development.
+          <p className="text-gray-600 dark:text-gray-400 text-lg max-w-2xl mx-auto">
+            Technologies and tools I work with
           </p>
         </div>
 
-        {/* Main Skills Grid - Responsive Layout */}
         <div className="max-w-6xl mx-auto">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 mb-4 sm:mb-6">
-            {/* Programming Languages */}
-            <div className="bg-white dark:bg-gray-800 rounded-lg p-3 sm:p-4 border border-gray-200 dark:border-gray-700 hover:shadow-md transition-shadow duration-200">
-              <h3 className="text-sm sm:text-base font-semibold text-gray-900 dark:text-white mb-2 flex items-center gap-2">
-                <FileCode className="w-4 h-4 text-blue-500 flex-shrink-0" />
-                <span className="truncate">Programming Languages</span>
-              </h3>
-              <p className="text-gray-600 dark:text-gray-400 text-xs sm:text-sm leading-relaxed">
-                Java, JavaScript, TypeScript, C/C++, SQL
-              </p>
-            </div>
+          <div className="bg-white dark:bg-gray-900 rounded-xl p-6 sm:p-8 transition-all duration-300 hover:shadow-lg">
+            <div className="space-y-4 sm:space-y-6">
+              {skillCategories.map((category, categoryIndex) => {
+                const isVisible = visibleCards.has(String(categoryIndex))
+                
+                return (
+                  <div 
+                    key={categoryIndex}
+                    data-index={categoryIndex}
+                    className={`flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-4 ${
+                      isVisible ? 'animate-slide-up opacity-100' : 'opacity-0'
+                    }`}
+                    style={{ animationDelay: `${categoryIndex * 100}ms` }}
+                  >
+                    <div className="sm:w-48 flex-shrink-0">
+                      <h3 className="text-sm sm:text-base font-bold text-gray-900 dark:text-white">
+                        {category.title}:
+                      </h3>
+                    </div>
+                    
+                    <div className="flex-1">
+                      <p className="text-sm sm:text-base text-gray-700 dark:text-gray-300 leading-relaxed">
+                        {category.skills.join(', ')}
+                      </p>
+                    </div>
+                  </div>
+                )
+              })}
 
-            {/* Frontend Development */}
-            <div className="bg-white dark:bg-gray-800 rounded-lg p-3 sm:p-4 border border-gray-200 dark:border-gray-700 hover:shadow-md transition-shadow duration-200">
-              <h3 className="text-sm sm:text-base font-semibold text-gray-900 dark:text-white mb-2 flex items-center gap-2">
-                <Monitor className="w-4 h-4 text-green-500 flex-shrink-0" />
-                <span className="truncate">Frontend Development</span>
-              </h3>
-              <p className="text-gray-600 dark:text-gray-400 text-xs sm:text-sm leading-relaxed">
-                React.js, Redux & Redux Toolkit, HTML5 & CSS3, Tailwind CSS, Bootstrap, Webpack & Vite
-              </p>
+              {/* Core Computer Science Skills */}
+              <div className="flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-4 pt-4 border-t border-gray-200 dark:border-gray-700">
+                <div className="sm:w-48 flex-shrink-0">
+                  <h3 className="text-sm sm:text-base font-bold text-gray-900 dark:text-white">
+                    Core CS Knowledge:
+                  </h3>
+                </div>
+                
+                <div className="flex-1">
+                  <p className="text-sm sm:text-base text-gray-700 dark:text-gray-300 leading-relaxed">
+                    Object Oriented Programming, Data Structures & Algorithms, Computer Networks, Operating Systems, Computer Architecture, Software Engineering, Agile/Scrum Methodologies
+                  </p>
+                </div>
+              </div>
             </div>
-
-            {/* Backend Development */}
-            <div className="bg-white dark:bg-gray-800 rounded-lg p-3 sm:p-4 border border-gray-200 dark:border-gray-700 hover:shadow-md transition-shadow duration-200">
-              <h3 className="text-sm sm:text-base font-semibold text-gray-900 dark:text-white mb-2 flex items-center gap-2">
-                <Server className="w-4 h-4 text-purple-500 flex-shrink-0" />
-                <span className="truncate">Backend Development</span>
-              </h3>
-              <p className="text-gray-600 dark:text-gray-400 text-xs sm:text-sm leading-relaxed">
-                Spring Boot, Spring MVC, Node.js, Express.js, RESTful APIs
-              </p>
-            </div>
-
-            {/* Database & Cloud */}
-            <div className="bg-white dark:bg-gray-800 rounded-lg p-3 sm:p-4 border border-gray-200 dark:border-gray-700 hover:shadow-md transition-shadow duration-200">
-              <h3 className="text-sm sm:text-base font-semibold text-gray-900 dark:text-white mb-2 flex items-center gap-2">
-                <Database className="w-4 h-4 text-orange-500 flex-shrink-0" />
-                <span className="truncate">Database & Cloud</span>
-              </h3>
-              <p className="text-gray-600 dark:text-gray-400 text-xs sm:text-sm leading-relaxed">
-                MongoDB, MySQL, PostgreSQL, AWS (Basics)
-              </p>
-            </div>
-
-            {/* Development Tools */}
-            <div className="bg-white dark:bg-gray-800 rounded-lg p-3 sm:p-4 border border-gray-200 dark:border-gray-700 hover:shadow-md transition-shadow duration-200">
-              <h3 className="text-sm sm:text-base font-semibold text-gray-900 dark:text-white mb-2 flex items-center gap-2">
-                <Wrench className="w-4 h-4 text-indigo-500 flex-shrink-0" />
-                <span className="truncate">Development Tools</span>
-              </h3>
-              <p className="text-gray-600 dark:text-gray-400 text-xs sm:text-sm leading-relaxed">
-                Git & GitHub, Postman, VS Code & Cursor, IntelliJ IDEA, Jira
-              </p>
-            </div>
-
-            {/* Deployment & Others */}
-            <div className="bg-white dark:bg-gray-800 rounded-lg p-3 sm:p-4 border border-gray-200 dark:border-gray-700 hover:shadow-md transition-shadow duration-200">
-              <h3 className="text-sm sm:text-base font-semibold text-gray-900 dark:text-white mb-2 flex items-center gap-2">
-                <Cloud className="w-4 h-4 text-teal-500 flex-shrink-0" />
-                <span className="truncate">Deployment & Others</span>
-              </h3>
-              <p className="text-gray-600 dark:text-gray-400 text-xs sm:text-sm leading-relaxed">
-                Netlify, Render, CI/CD, Agile/Scrum
-              </p>
-            </div>
-          </div>
-
-          {/* Additional Skills - Compact */}
-          <div className="bg-white dark:bg-gray-800 rounded-lg p-3 sm:p-4 border border-gray-200 dark:border-gray-700 hover:shadow-md transition-shadow duration-200">
-            <h3 className="text-sm sm:text-base font-semibold text-gray-900 dark:text-white mb-2 flex items-center gap-2">
-              <TrendingUp className="w-4 h-4 text-blue-500 flex-shrink-0" />
-              <span className="truncate">Additional Skills & Knowledge</span>
-            </h3>
-            <p className="text-gray-600 dark:text-gray-400 text-xs sm:text-sm leading-relaxed">
-              Context API, Axios, Redux, Bootstrap, Git, Jira, Agile, OOP, DSA, Object Oriented Programming, Data Structures, Algorithms, Computer Networks, Operating Systems, Computer Architecture, Software Engineering
-            </p>
           </div>
         </div>
       </div>

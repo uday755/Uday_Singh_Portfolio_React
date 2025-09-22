@@ -1,6 +1,17 @@
 import { Briefcase, Calendar, MapPin, ChevronRight, Building, Award, Users, Shield, Code, Zap } from 'lucide-react'
 
 const Experience = () => {
+  // Function to parse markdown-style bold formatting
+  const parseDescription = (text) => {
+    const parts = text.split(/(\*\*.*?\*\*)/g)
+    return parts.map((part, index) => {
+      if (part.startsWith('**') && part.endsWith('**')) {
+        const boldText = part.slice(2, -2)
+        return <strong key={index} className="font-semibold text-gray-800 dark:text-gray-200">{boldText}</strong>
+      }
+      return part
+    })
+  }
   const experiences = [
     {
       title: 'Software Engineer',
@@ -9,14 +20,17 @@ const Experience = () => {
       period: 'May 2024 — Present',
       duration: 'Current',
       description: [
-        'Developed a secure and scalable Direct Selling Agents (DSA) onboarding platform using React.js, Redux Toolkit, Tailwind CSS, JavaScript, and React Bootstrap, reducing development time by 30%',
-        'Implemented robust security measures including React Router-based page authorization, Session management, HttpOnly cookies, Microsoft SSO integration, OTP verification (Karix, Hag APIs), and resolved vertical privilege escalation vulnerabilities',
-        'Integrated complex verification workflows (Aadhaar, PAN, GST, Experian, Hunter, AMLOCK) for regulatory compliance and user onboarding',
-        'Built advanced DSA application flows with dynamic forms, preview/edit features, document uploads, and automated PDF generation using jsPDF',
-        'Collaborated in an Agile setup using JIRA and Figma, managing complex data flows with Axios and fetch, and improving UX through smooth document handling and conditional rendering'
+        'Collaborated on scalable **React.js Customer Data Platform** featuring campaign management, customer journey builder, audience segmentation, email template creation, analytics dashboards with **Recharts** data visualization, and data unification using modular-based architecture and state management using **Zustand**, designed using **ShadCN** and **Tailwind CSS**',
+        'Designed **RESTful API architecture** with **OpenAPI/Swagger** integration, automated API Clients using **OpenAPI generator**, **TypeScript interfaces**, **TanStack Query / React Query** for data fetching, and **reduced development time by 30%**',
+        'Contributed to **cross-platform customer data integration system** connecting **Meta/Facebook APIs**, **Google Ads API**, **Amazon S3**, **Azure Cloud services** with **React Hook Form**, real-time validation, and **REST API consumption**',
+        'Developed a secure and scalable **Direct Selling Agents (DSA) onboarding platform** using **React.js**, **Redux Toolkit**, **Tailwind CSS**, JavaScript, and React Bootstrap, **reducing development time by 30%**',
+        'Implemented **robust security measures** including **React Router-based page authorization**, **Session management**, **HttpOnly cookies**, **Microsoft SSO integration**, **OTP verification** (Karix, Hag APIs), and resolved **vertical privilege escalation vulnerabilities**',
+        'Integrated **complex verification workflows** (Aadhaar, PAN, GST, Experian, Hunter, AMLOCK) for **regulatory compliance** and user onboarding',
+        'Built advanced **DSA application flows** with **dynamic forms**, preview/edit features, document uploads, and **automated PDF generation** using **jsPDF**',
+        'Collaborated in an **Agile setup** using **JIRA** and **Figma**, managing complex data flows with **Axios** and fetch, and improving UX through smooth document handling and conditional rendering'
       ],
-      technologies: ['React.js', 'Redux Toolkit', 'Tailwind CSS', 'JavaScript', 'React Bootstrap', 'Axios', 'jsPDF', 'Spring Boot', 'Java'],
-      achievements: ['30% development time reduction', 'Enhanced security measures', 'Regulatory compliance integration'],
+      technologies: ['React.js', 'Redux Toolkit', 'Tailwind CSS', 'JavaScript', 'React Bootstrap', 'TypeScript', 'Zustand', 'ShadCN', 'Recharts', 'TanStack Query', 'React Hook Form', 'OpenAPI/Swagger', 'Axios', 'jsPDF', 'Spring Boot', 'Java'],
+      achievements: ['30% development time reduction', 'Enhanced security measures', 'Regulatory compliance integration', 'Customer Data Platform development', 'API architecture design', 'Cross-platform integration'],
       current: true
     },
     {
@@ -93,11 +107,9 @@ const Experience = () => {
                       </div>
 
                       <div className="lg:ml-6 mt-2 lg:mt-0">
-                        <div className="inline-flex items-center bg-white dark:bg-gray-800 px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg shadow-md border border-gray-200 dark:border-gray-600">
-                          <span className="text-blue-600 dark:text-blue-400 font-semibold text-xs sm:text-sm">
-                            {exp.period}
-                          </span>
-                        </div>
+                        <span className="text-gray-600 dark:text-gray-400 font-medium text-xs sm:text-sm">
+                          {exp.period}
+                        </span>
                       </div>
                     </div>
 
@@ -124,7 +136,7 @@ const Experience = () => {
                             className="text-gray-600 dark:text-gray-300 leading-relaxed flex items-start gap-2 sm:gap-3 text-xs sm:text-sm"
                           >
                             <div className="w-1.5 h-1.5 sm:w-2 sm:h-2 bg-gradient-to-r from-blue-500 to-blue-600 rounded-full mt-1.5 flex-shrink-0"></div>
-                            <span className="leading-relaxed">{item}</span>
+                            <span className="leading-relaxed">{parseDescription(item)}</span>
                           </li>
                         ))}
                       </ul>

@@ -119,7 +119,7 @@ const Hero = () => {
                 Software Engineer & Full Stack Developer
               </h2>
               
-              <p className="text-base sm:text-lg text-gray-500 dark:text-gray-400 leading-relaxed max-w-2xl">
+              <p className="text-sm sm:text-base text-gray-500 dark:text-gray-400 leading-relaxed max-w-2xl">
                 Passionate about creating innovative solutions and building scalable applications. 
                 I specialize in modern web technologies and love turning complex problems into simple, beautiful designs.
               </p>
@@ -155,7 +155,7 @@ const Hero = () => {
                 Software Engineer & Full Stack Developer
               </h2>
               
-              <p className="text-base sm:text-lg lg:text-xl text-gray-500 dark:text-gray-400 leading-relaxed max-w-2xl lg:max-w-3xl">
+              <p className="text-sm sm:text-base lg:text-lg text-gray-500 dark:text-gray-400 leading-relaxed max-w-2xl lg:max-w-3xl">
                 Passionate about creating innovative solutions and building scalable applications. 
                 I specialize in modern web technologies and love turning complex problems into simple, beautiful designs.
               </p>

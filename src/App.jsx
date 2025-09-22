@@ -10,7 +10,7 @@ import Contact from './components/Contact'
 
 
 function App() {
-  const [darkMode, setDarkMode] = useState(true) // Default to dark mode
+  const [darkMode, setDarkMode] = useState(false) // Default to light mode
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(true)
 
   // Initialize sidebar state based on screen size

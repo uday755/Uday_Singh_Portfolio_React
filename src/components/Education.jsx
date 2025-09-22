@@ -6,21 +6,17 @@ const Education = () => {
       degree: 'Bachelor of Technology in Computer Science and Engineering',
       institution: 'Indian Institute of Technology Guwahati - IIT Guwahati',
       location: 'Guwahati, Assam, INDIA',
-      period: '2019 - 2024',
-      description: 'Focused on software engineering, data structures, algorithms, and web development. Participated in various coding competitions and hackathons.',
-      achievements: [
-        'Secured 97.225 percentile out of 1.15 Million candidates in JEE Mains 2019',
-        'Completed 250+ Data Structures and Algorithms coding questions on LeetCode and GeeksForGeeks',
-        'Relevant Coursework: Data Structures and Algorithms, Computer Networks, Operating Systems, Database Management Systems, Computer Architecture, Software Engineering'
-      ],
-      gpa: '8.5/10',
+      period: '2024',
+      description: 'Comprehensive study in computer science fundamentals including software engineering principles, data structures, algorithms, and modern web development technologies. Built strong foundation in system design and programming methodologies.',
       coursework: [
         'Data Structures and Algorithms',
         'Computer Networks', 
         'Operating Systems',
         'Database Management Systems',
         'Computer Architecture',
-        'Software Engineering'
+        'Software Engineering',
+        'Object Oriented Programming',
+        'Machine Learning'
       ]
     }
   ]
@@ -50,10 +46,10 @@ const Education = () => {
             {education.map((edu, index) => (
               <div 
                 key={index}
-                className="bg-gradient-to-br from-blue-50 to-purple-50 dark:from-blue-900/20 dark:to-purple-900/20 rounded-xl p-4 sm:p-6 hover:shadow-lg transition-all duration-300 animate-slide-up border border-blue-200 dark:border-blue-800"
+                className="bg-gradient-to-br from-blue-50 to-purple-50 dark:from-blue-900/20 dark:to-purple-900/20 rounded-xl p-4 sm:p-6 shadow-sm transition-all duration-300 animate-slide-up"
               >
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6">
-                  <div className="lg:col-span-2">
+                <div>
+                  <div>
                     <h4 className="text-lg sm:text-xl font-bold text-gray-900 dark:text-white mb-2">
                       {edu.degree}
                     </h4>
@@ -69,10 +65,6 @@ const Education = () => {
                       <div className="flex items-center gap-2">
                         <MapPin className="w-3 h-3 sm:w-4 sm:h-4" />
                         {edu.location}
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <Award className="w-3 h-3 sm:w-4 sm:h-4" />
-                        GPA: {edu.gpa}
                       </div>
                     </div>
 
@@ -96,23 +88,6 @@ const Education = () => {
                     </div>
                   </div>
 
-                  <div className="space-y-4 sm:space-y-6">
-                    <h5 className="font-semibold text-gray-800 dark:text-white mb-3 sm:mb-4 text-sm sm:text-base">
-                      Key Achievements:
-                    </h5>
-                    <div className="space-y-2 sm:space-y-3">
-                      {edu.achievements.map((achievement, achievementIndex) => (
-                        <div 
-                          key={achievementIndex}
-                          className="bg-white/70 dark:bg-gray-700/70 p-2 sm:p-3 rounded-lg border border-blue-200 dark:border-blue-800"
-                        >
-                          <p className="text-xs sm:text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
-                            {achievement}
-                          </p>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
                 </div>
               </div>
             ))}

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Mail, Phone, MapPin, Send, Github, Linkedin, Twitter, Instagram, Globe, MessageSquare, Copy, Check } from 'lucide-react'
+import { Mail, Phone, MapPin, Send, MessageSquare, Copy, Check } from 'lucide-react'
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -90,36 +90,6 @@ const Contact = () => {
     }
   ]
 
-  const socialLinks = [
-    {
-      icon: Linkedin,
-      label: 'LinkedIn',
-      url: 'https://www.linkedin.com/in/uday-singh-69025723a/',
-      color: 'hover:text-blue-600',
-      bgColor: 'bg-blue-100 dark:bg-blue-900/30'
-    },
-    {
-      icon: Twitter,
-      label: 'Twitter',
-      url: 'https://x.com/UdaySin31478156',
-      color: 'hover:text-blue-400',
-      bgColor: 'bg-blue-100 dark:bg-blue-900/30'
-    },
-    {
-      icon: Instagram,
-      label: 'Instagram',
-      url: 'https://www.instagram.com/uday_singh_755/',
-      color: 'hover:text-pink-600',
-      bgColor: 'bg-pink-100 dark:bg-pink-900/30'
-    },
-    {
-      icon: Github,
-      label: 'GitHub',
-      url: 'https://github.com/uday755',
-      color: 'hover:text-gray-800 dark:hover:text-white',
-      bgColor: 'bg-gray-100 dark:bg-gray-700'
-    }
-  ]
 
 
   return (
@@ -189,30 +159,6 @@ const Contact = () => {
               </div>
             </div>
 
-            {/* Social Links */}
-            <div>
-              <h4 className="text-base sm:text-lg font-semibold text-gray-800 dark:text-white mb-3 sm:mb-4 flex items-center gap-2">
-                <Globe className="w-4 h-4 sm:w-5 sm:h-5 text-green-500" />
-                Follow & Connect
-              </h4>
-              <div className="flex flex-wrap gap-2 sm:gap-3">
-                {socialLinks.map((social, index) => (
-                  <a
-                    key={index}
-                    href={social.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`flex-1 min-w-0 p-3 sm:p-4 ${social.bgColor} rounded-xl hover:shadow-lg transition-all duration-300 transform hover:scale-105 text-gray-600 dark:text-gray-400 ${social.color} border border-gray-200 dark:border-gray-600`}
-                    aria-label={social.label}
-                  >
-                    <div className="flex items-center justify-center gap-2 sm:gap-3">
-                      <social.icon className="w-4 h-4 sm:w-5 sm:h-5 flex-shrink-0" />
-                      <span className="text-xs sm:text-sm font-medium truncate">{social.label}</span>
-                    </div>
-                  </a>
-                ))}
-              </div>
-            </div>
 
           </div>
 
@@ -289,16 +235,15 @@ const Contact = () => {
                 )}
               </div>
 
-              <button
-                type="submit"
-                className="group relative w-full px-6 sm:px-8 py-3 sm:py-4 bg-transparent text-blue-600 dark:text-blue-400 rounded-xl font-semibold text-sm sm:text-base transition-all duration-300 transform hover:scale-[1.02] hover:-translate-y-0.5 active:scale-[0.98] active:translate-y-0 flex items-center justify-center gap-3 border-2 border-blue-600 dark:border-blue-400 hover:bg-blue-50 dark:hover:bg-blue-900/20 hover:shadow-lg"
-              >
-                {/* Button content */}
-                <div className="relative z-10 flex items-center gap-3">
-                  <Send className="w-4 h-4 sm:w-5 sm:h-5 transition-transform duration-300 group-hover:translate-x-1 group-hover:scale-110" />
-                  <span className="font-medium tracking-wide">Send Message</span>
-                </div>
-              </button>
+              <div className="flex justify-end">
+                <button
+                  type="submit"
+                  className="text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors duration-200 flex items-center gap-2 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg shadow-sm"
+                >
+                  <span>Send Message</span>
+                  <Send className="w-4 h-4" />
+                </button>
+              </div>
 
               <p className="text-xs text-gray-500 dark:text-gray-400 text-center mt-3 sm:mt-4">
                 * Required fields. I'll respond within 24 hours.
